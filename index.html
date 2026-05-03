@@ -1,0 +1,1509 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bệnh Viện Đa Khoa MediCare Plus</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #005B8E;
+    --primary-dark: #003D5C;
+    --primary-light: #E8F4FD;
+    --accent: #00A86B;
+    --accent-light: #E6F7F1;
+    --danger: #E53E3E;
+    --warning: #F6AD55;
+    --gold: #C9A84C;
+    --white: #FFFFFF;
+    --gray-50: #F8FAFC;
+    --gray-100: #F0F4F8;
+    --gray-200: #E2E8F0;
+    --gray-500: #718096;
+    --gray-700: #2D3748;
+    --gray-900: #1A202C;
+    --shadow-sm: 0 2px 8px rgba(0,91,142,0.08);
+    --shadow-md: 0 8px 32px rgba(0,91,142,0.12);
+    --shadow-lg: 0 20px 60px rgba(0,91,142,0.18);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Be Vietnam Pro', sans-serif;
+    color: var(--gray-900);
+    background: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* ===== TOP BAR ===== */
+  .topbar {
+    background: var(--primary-dark);
+    color: rgba(255,255,255,0.85);
+    padding: 8px 0;
+    font-size: 13px;
+  }
+  .topbar-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .topbar-left { display: flex; gap: 20px; align-items: center; }
+  .topbar-left span { display: flex; align-items: center; gap: 6px; }
+  .topbar-right { display: flex; gap: 16px; align-items: center; }
+  .topbar-phone {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--accent);
+    color: white;
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 14px;
+  }
+
+  /* ===== HEADER ===== */
+  header {
+    background: var(--white);
+    box-shadow: var(--shadow-sm);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 2px solid var(--primary-light);
+  }
+  .header-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 72px;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+  }
+  .logo-icon {
+    width: 48px; height: 48px;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    box-shadow: 0 4px 12px rgba(0,91,142,0.3);
+  }
+  .logo-text { line-height: 1.2; }
+  .logo-text strong {
+    display: block;
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    color: var(--primary-dark);
+    font-weight: 700;
+  }
+  .logo-text span {
+    font-size: 11px;
+    color: var(--gray-500);
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  /* ===== NAV ===== */
+  nav { display: flex; gap: 4px; align-items: center; }
+  .nav-item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--gray-700);
+    cursor: pointer;
+    border-radius: 8px;
+    transition: all 0.2s;
+    white-space: nowrap;
+    border: none;
+    background: none;
+  }
+  .nav-item:hover { background: var(--primary-light); color: var(--primary); }
+  .nav-item.active { background: var(--primary); color: white; }
+  .nav-item .icon { font-size: 16px; }
+  .nav-badge {
+    background: var(--danger);
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 10px;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 50%, #0077B6 100%);
+    padding: 60px 0 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -10%;
+    width: 600px;
+    height: 600px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 50%;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -30%;
+    left: -5%;
+    width: 400px;
+    height: 400px;
+    background: rgba(0,168,107,0.12);
+    border-radius: 50%;
+  }
+  .hero-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+  }
+  .hero-content { color: white; }
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.25);
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 44px;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 16px;
+  }
+  .hero h1 span { color: #7DD3FC; }
+  .hero p {
+    font-size: 16px;
+    opacity: 0.85;
+    line-height: 1.7;
+    margin-bottom: 32px;
+  }
+  .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--accent);
+    color: white;
+    padding: 14px 28px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 15px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex; align-items: center; gap: 8px;
+    box-shadow: 0 4px 16px rgba(0,168,107,0.4);
+  }
+  .btn-primary:hover { background: #008C5A; transform: translateY(-2px); }
+  .btn-outline {
+    background: transparent;
+    color: white;
+    padding: 14px 28px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 15px;
+    border: 2px solid rgba(255,255,255,0.5);
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .btn-outline:hover { background: rgba(255,255,255,0.1); }
+
+  .hero-stats {
+    display: flex;
+    gap: 24px;
+    margin-top: 40px;
+  }
+  .hero-stat { text-align: center; }
+  .hero-stat strong { display: block; font-size: 28px; font-weight: 700; color: #7DD3FC; }
+  .hero-stat span { font-size: 12px; opacity: 0.7; }
+
+  /* Quick symptom card in hero */
+  .hero-card {
+    background: white;
+    border-radius: 20px;
+    padding: 28px;
+    box-shadow: var(--shadow-lg);
+  }
+  .hero-card-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--primary-dark);
+    margin-bottom: 6px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .hero-card-sub {
+    font-size: 13px;
+    color: var(--gray-500);
+    margin-bottom: 20px;
+  }
+  .symptom-input-wrap { position: relative; margin-bottom: 16px; }
+  .symptom-input {
+    width: 100%;
+    padding: 14px 16px 14px 44px;
+    border: 2px solid var(--gray-200);
+    border-radius: 10px;
+    font-size: 14px;
+    font-family: 'Be Vietnam Pro', sans-serif;
+    outline: none;
+    transition: border 0.2s;
+  }
+  .symptom-input:focus { border-color: var(--primary); }
+  .symptom-input-icon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 18px;
+    pointer-events: none;
+  }
+  .symptom-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .symptom-tag {
+    padding: 6px 12px;
+    background: var(--primary-light);
+    color: var(--primary);
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: all 0.2s;
+  }
+  .symptom-tag:hover, .symptom-tag.selected { background: var(--primary); color: white; }
+  .btn-check {
+    width: 100%;
+    padding: 14px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+  }
+  .btn-check:hover { background: var(--primary-dark); }
+
+  /* ===== SECTION LAYOUT ===== */
+  section { padding: 60px 0; }
+  .section-inner { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+  .section-header { text-align: center; margin-bottom: 48px; }
+  .section-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    background: var(--primary-light);
+    padding: 6px 16px;
+    border-radius: 20px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 34px;
+    font-weight: 700;
+    color: var(--gray-900);
+    margin-bottom: 12px;
+  }
+  .section-desc { font-size: 16px; color: var(--gray-500); max-width: 560px; margin: 0 auto; line-height: 1.7; }
+
+  /* ===== SERVICES GRID ===== */
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .service-card {
+    background: white;
+    border-radius: 16px;
+    padding: 28px;
+    border: 1px solid var(--gray-200);
+    cursor: pointer;
+    transition: all 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--primary);
+    transform: scaleX(0);
+    transition: transform 0.3s;
+  }
+  .service-card:hover { box-shadow: var(--shadow-md); transform: translateY(-4px); border-color: var(--primary-light); }
+  .service-card:hover::before { transform: scaleX(1); }
+  .service-icon {
+    width: 52px; height: 52px;
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px;
+    margin-bottom: 16px;
+  }
+  .service-card h3 { font-size: 17px; font-weight: 700; color: var(--gray-900); margin-bottom: 8px; }
+  .service-card p { font-size: 13px; color: var(--gray-500); line-height: 1.6; }
+  .service-card .arrow {
+    margin-top: 16px;
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: 600;
+    display: flex; align-items: center; gap: 4px;
+  }
+
+  /* ===== SYMPTOM CHECKER ===== */
+  .symptom-section { background: var(--gray-50); }
+  .checker-container {
+    background: white;
+    border-radius: 24px;
+    padding: 40px;
+    box-shadow: var(--shadow-md);
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .checker-steps {
+    display: flex;
+    gap: 0;
+    margin-bottom: 40px;
+    background: var(--gray-100);
+    border-radius: 12px;
+    padding: 4px;
+  }
+  .step-btn {
+    flex: 1;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    border: none;
+    background: none;
+    cursor: pointer;
+    color: var(--gray-500);
+    transition: all 0.2s;
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  .step-btn.active { background: var(--primary); color: white; box-shadow: var(--shadow-sm); }
+
+  .checker-body { display: none; }
+  .checker-body.active { display: block; }
+
+  .severity-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 24px 0; }
+  .severity-card {
+    border-radius: 14px;
+    padding: 20px;
+    text-align: center;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .severity-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-sm); }
+  .severity-high { background: #FFF5F5; border-color: #FED7D7; }
+  .severity-high .sev-icon { font-size: 32px; margin-bottom: 8px; }
+  .severity-high h4 { color: var(--danger); font-size: 16px; margin-bottom: 6px; }
+  .severity-high p { color: #718096; font-size: 12px; }
+  .severity-mid { background: #FFFAF0; border-color: #FEEBC8; }
+  .severity-mid h4 { color: #C05621; font-size: 16px; margin-bottom: 6px; }
+  .severity-mid p { color: #718096; font-size: 12px; }
+  .severity-low { background: var(--accent-light); border-color: #C6F6D5; }
+  .severity-low h4 { color: #276749; font-size: 16px; margin-bottom: 6px; }
+  .severity-low p { color: #718096; font-size: 12px; }
+
+  /* Result panel */
+  .result-panel {
+    border-radius: 16px;
+    padding: 24px;
+    margin-top: 24px;
+    display: none;
+  }
+  .result-panel.show { display: block; }
+  .result-high { background: #FFF5F5; border: 2px solid #FC8181; }
+  .result-mid { background: #FFFAF0; border: 2px solid #F6AD55; }
+  .result-low { background: var(--accent-light); border: 2px solid #68D391; }
+  .result-title { font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+  .result-desc { font-size: 14px; color: var(--gray-500); margin-bottom: 16px; }
+  .result-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn-result {
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-result-primary { background: var(--primary); color: white; }
+  .btn-result-secondary { background: white; color: var(--primary); border: 2px solid var(--primary); }
+
+  /* ===== APPOINTMENTS ===== */
+  .appt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+  .appt-card {
+    background: white;
+    border-radius: 16px;
+    padding: 24px;
+    border: 1px solid var(--gray-200);
+    box-shadow: var(--shadow-sm);
+  }
+  .appt-card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+  .appt-card-title { font-size: 18px; font-weight: 700; color: var(--gray-900); }
+  .badge-new {
+    background: var(--accent-light);
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 20px;
+  }
+  .form-group { margin-bottom: 16px; }
+  .form-label { font-size: 13px; font-weight: 600; color: var(--gray-700); margin-bottom: 6px; display: block; }
+  .form-control {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid var(--gray-200);
+    border-radius: 10px;
+    font-size: 14px;
+    font-family: 'Be Vietnam Pro', sans-serif;
+    outline: none;
+    transition: border 0.2s;
+    background: white;
+  }
+  .form-control:focus { border-color: var(--primary); }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .btn-submit {
+    width: 100%;
+    padding: 14px;
+    background: var(--accent);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-top: 8px;
+  }
+  .btn-submit:hover { background: #008C5A; transform: translateY(-1px); }
+
+  .upcoming-list { display: flex; flex-direction: column; gap: 12px; }
+  .appt-item {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    padding: 14px;
+    background: var(--gray-50);
+    border-radius: 12px;
+    border-left: 3px solid var(--primary);
+  }
+  .appt-date {
+    min-width: 50px;
+    text-align: center;
+    background: var(--primary);
+    color: white;
+    border-radius: 10px;
+    padding: 8px;
+  }
+  .appt-date strong { display: block; font-size: 20px; font-weight: 700; }
+  .appt-date span { font-size: 11px; }
+  .appt-info { flex: 1; }
+  .appt-info strong { display: block; font-size: 14px; font-weight: 600; color: var(--gray-900); }
+  .appt-info span { font-size: 12px; color: var(--gray-500); }
+  .appt-bell {
+    font-size: 20px;
+    cursor: pointer;
+    color: var(--warning);
+    transition: transform 0.2s;
+  }
+  .appt-bell:hover { transform: scale(1.2); }
+
+  /* ===== PRESCRIPTION ===== */
+  .prescription-section { background: var(--gray-50); }
+  .rx-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+  .rx-card {
+    background: white;
+    border-radius: 16px;
+    padding: 28px;
+    border: 1px solid var(--gray-200);
+    box-shadow: var(--shadow-sm);
+  }
+  .rx-card h3 {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--gray-900);
+    margin-bottom: 6px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .rx-card .sub { font-size: 13px; color: var(--gray-500); margin-bottom: 20px; }
+  .drug-list { display: flex; flex-direction: column; gap: 12px; }
+  .drug-item {
+    background: var(--gray-50);
+    border-radius: 12px;
+    padding: 14px 16px;
+    border-left: 3px solid var(--accent);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+  .drug-name { font-size: 14px; font-weight: 600; color: var(--gray-900); }
+  .drug-dose { font-size: 12px; color: var(--gray-500); margin-top: 2px; }
+  .drug-action {
+    font-size: 12px;
+    background: var(--accent-light);
+    color: var(--accent);
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    white-space: nowrap;
+  }
+  .scan-area {
+    border: 2px dashed var(--gray-200);
+    border-radius: 12px;
+    padding: 32px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-bottom: 16px;
+  }
+  .scan-area:hover { border-color: var(--primary); background: var(--primary-light); }
+  .scan-icon { font-size: 40px; margin-bottom: 10px; }
+  .scan-text { font-size: 14px; font-weight: 600; color: var(--gray-700); margin-bottom: 4px; }
+  .scan-sub { font-size: 12px; color: var(--gray-500); }
+  .ai-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: linear-gradient(135deg, var(--primary), #0077B6);
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 20px;
+    margin-bottom: 12px;
+    letter-spacing: 0.5px;
+  }
+
+  /* ===== AI ANALYSIS MODAL-LIKE ===== */
+  .ai-result-box {
+    background: linear-gradient(135deg, var(--primary-dark), #0077B6);
+    border-radius: 16px;
+    padding: 20px;
+    color: white;
+    margin-top: 16px;
+    display: none;
+  }
+  .ai-result-box.show { display: block; }
+  .ai-result-box h4 { font-size: 15px; font-weight: 600; margin-bottom: 12px; }
+  .ai-drug-explain { font-size: 13px; opacity: 0.9; line-height: 1.7; }
+  .ai-component-tag {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    margin: 4px 4px 4px 0;
+  }
+
+  /* ===== DELIVERY OPTION ===== */
+  .delivery-opts { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+  .delivery-opt {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    border: 2px solid var(--gray-200);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .delivery-opt:hover, .delivery-opt.selected { border-color: var(--primary); background: var(--primary-light); }
+  .delivery-opt-icon { font-size: 24px; }
+  .delivery-opt-info strong { display: block; font-size: 14px; font-weight: 600; color: var(--gray-900); }
+  .delivery-opt-info span { font-size: 12px; color: var(--gray-500); }
+
+  /* ===== RESULTS ===== */
+  .results-card {
+    background: white;
+    border-radius: 16px;
+    border: 1px solid var(--gray-200);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+  }
+  .results-header {
+    background: var(--primary);
+    color: white;
+    padding: 20px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .results-header h3 { font-size: 18px; font-weight: 700; }
+  .results-table { width: 100%; }
+  .results-table th, .results-table td {
+    padding: 14px 20px;
+    text-align: left;
+    font-size: 14px;
+    border-bottom: 1px solid var(--gray-100);
+  }
+  .results-table th { font-weight: 600; color: var(--gray-500); background: var(--gray-50); }
+  .results-table td { color: var(--gray-700); }
+  .status-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 4px 12px; border-radius: 20px;
+    font-size: 12px; font-weight: 600;
+  }
+  .status-done { background: var(--accent-light); color: var(--accent); }
+  .status-pending { background: #FFF5F5; color: var(--danger); }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: var(--gray-900);
+    color: rgba(255,255,255,0.7);
+    padding: 48px 0 24px;
+  }
+  .footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 40px; }
+  .footer-brand .logo-text strong { color: white; }
+  .footer-desc { font-size: 13px; line-height: 1.7; margin-top: 16px; max-width: 280px; }
+  .footer-col h4 { color: white; font-size: 15px; font-weight: 600; margin-bottom: 16px; }
+  .footer-col a { display: block; font-size: 13px; margin-bottom: 10px; color: rgba(255,255,255,0.6); text-decoration: none; transition: color 0.2s; }
+  .footer-col a:hover { color: white; }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px; display: flex; justify-content: space-between; align-items: center; font-size: 12px; }
+
+  /* ===== NOTIFICATION TOAST ===== */
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: white;
+    border-radius: 12px;
+    padding: 16px 20px;
+    box-shadow: var(--shadow-lg);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+    font-weight: 500;
+    transform: translateY(100px);
+    opacity: 0;
+    transition: all 0.4s;
+    z-index: 9999;
+    max-width: 340px;
+    border-left: 4px solid var(--accent);
+  }
+  .toast.show { transform: translateY(0); opacity: 1; }
+  .toast-icon { font-size: 22px; }
+
+  /* ===== FLOATING EMERGENCY ===== */
+  .emergency-fab {
+    position: fixed;
+    bottom: 90px;
+    right: 24px;
+    background: var(--danger);
+    color: white;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    cursor: pointer;
+    box-shadow: 0 4px 20px rgba(229,62,62,0.5);
+    z-index: 200;
+    transition: all 0.2s;
+    animation: pulse 2s infinite;
+  }
+  .emergency-fab:hover { transform: scale(1.1); }
+  @keyframes pulse {
+    0%,100% { box-shadow: 0 4px 20px rgba(229,62,62,0.5); }
+    50% { box-shadow: 0 4px 32px rgba(229,62,62,0.8); }
+  }
+
+  /* ===== PAGE TABS ===== */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* Animations */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .fade-up { animation: fadeUp 0.5s ease forwards; }
+
+  @media (max-width: 768px) {
+    .hero-inner, .appt-grid, .rx-grid, .services-grid { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 30px; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .severity-cards { grid-template-columns: 1fr; }
+    nav { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Top Bar -->
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="topbar-left">
+      <span>🕐 Thứ 2 – Thứ 7: 7:00 – 20:00</span>
+      <span>📍 123 Đường Nguyễn Văn Linh, Q.7, TP.HCM</span>
+    </div>
+    <div class="topbar-right">
+      <span>Cấp cứu 24/7:</span>
+      <div class="topbar-phone">📞 1800 599 920</div>
+    </div>
+  </div>
+</div>
+
+<!-- Header -->
+<header>
+  <div class="header-inner">
+    <a class="logo" href="#" onclick="showPage('home')">
+      <div class="logo-icon">⚕️</div>
+      <div class="logo-text">
+        <strong>MediCare Plus</strong>
+        <span>Bệnh Viện Đa Khoa</span>
+      </div>
+    </a>
+    <nav>
+      <button class="nav-item" onclick="showPage('symptom')">
+        <span class="icon">🔍</span> Khám triệu chứng nhanh
+      </button>
+      <button class="nav-item" onclick="showPage('appointment')">
+        <span class="icon">📅</span> Lịch hẹn khám
+        <span class="nav-badge">2</span>
+      </button>
+      <button class="nav-item" onclick="showPage('results')">
+        <span class="icon">📋</span> Kết quả khám
+      </button>
+      <button class="nav-item" onclick="showPage('prescription')">
+        <span class="icon">💊</span> Toa thuốc & Phân tích AI
+      </button>
+    </nav>
+  </div>
+</header>
+
+<!-- Toast Notification -->
+<div class="toast" id="toast">
+  <span class="toast-icon">🔔</span>
+  <span id="toast-msg">Nhắc nhở lịch hẹn đã được bật!</span>
+</div>
+
+<!-- Emergency FAB -->
+<div class="emergency-fab" onclick="showToast('🚨 Đang kết nối cấp cứu 115...')">🚨</div>
+
+<!-- ====================== HOME PAGE ====================== -->
+<div class="page active" id="page-home">
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-inner">
+      <div class="hero-content fade-up">
+        <div class="hero-tag">✨ Hệ thống y tế thông minh 2024</div>
+        <h1>Chăm sóc sức khoẻ <span>thông minh</span> cho bạn và gia đình</h1>
+        <p>Kiểm tra triệu chứng, đặt lịch hẹn, theo dõi kết quả và nhận tư vấn AI – tất cả trong một nền tảng duy nhất.</p>
+        <div class="hero-btns">
+          <button class="btn-primary" onclick="showPage('symptom')">🔍 Kiểm tra triệu chứng ngay</button>
+          <button class="btn-outline" onclick="showPage('appointment')">📅 Đặt lịch hẹn</button>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat"><strong>15,000+</strong><span>Bệnh nhân/tháng</span></div>
+          <div class="hero-stat"><strong>150+</strong><span>Bác sĩ chuyên khoa</span></div>
+          <div class="hero-stat"><strong>98%</strong><span>Hài lòng</span></div>
+        </div>
+      </div>
+
+      <!-- Quick Check Card -->
+      <div class="hero-card">
+        <div class="hero-card-title">🩺 Kiểm tra nhanh</div>
+        <div class="hero-card-sub">Mô tả triệu chứng để được tư vấn trong 2 phút</div>
+        <div class="symptom-input-wrap">
+          <span class="symptom-input-icon">🔎</span>
+          <input class="symptom-input" type="text" id="quick-symptom" placeholder="VD: đau đầu, sốt, ho...">
+        </div>
+        <div class="symptom-tags">
+          <span class="symptom-tag" onclick="addTag(this,'Sốt')">🌡 Sốt</span>
+          <span class="symptom-tag" onclick="addTag(this,'Ho')">😷 Ho</span>
+          <span class="symptom-tag" onclick="addTag(this,'Đau ngực')">❤️ Đau ngực</span>
+          <span class="symptom-tag" onclick="addTag(this,'Đau đầu')">🧠 Đau đầu</span>
+          <span class="symptom-tag" onclick="addTag(this,'Khó thở')">💨 Khó thở</span>
+          <span class="symptom-tag" onclick="addTag(this,'Buồn nôn')">🤢 Buồn nôn</span>
+        </div>
+        <button class="btn-check" onclick="showPage('symptom')">Kiểm tra ngay ➜</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Services -->
+  <section>
+    <div class="section-inner">
+      <div class="section-header">
+        <div class="section-label">🏥 Dịch vụ của chúng tôi</div>
+        <h2 class="section-title">Tất cả trong một nền tảng</h2>
+        <p class="section-desc">Từ kiểm tra triệu chứng đến nhận thuốc tại nhà, chúng tôi hỗ trợ bạn xuyên suốt hành trình điều trị.</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card" onclick="showPage('symptom')">
+          <div class="service-icon" style="background:#E8F4FD">🔍</div>
+          <h3>Khám triệu chứng nhanh</h3>
+          <p>AI phân tích mức độ nghiêm trọng và đề xuất hướng điều trị phù hợp trong vài phút.</p>
+          <div class="arrow">Kiểm tra ngay →</div>
+        </div>
+        <div class="service-card" onclick="showPage('appointment')">
+          <div class="service-icon" style="background:#E6F7F1">📅</div>
+          <h3>Đặt lịch & Bốc số online</h3>
+          <p>Đặt lịch hẹn dễ dàng, tự động cập nhật số thứ tự, không cần chờ đợi tại bệnh viện.</p>
+          <div class="arrow">Đặt lịch →</div>
+        </div>
+        <div class="service-card" onclick="showPage('results')">
+          <div class="service-icon" style="background:#FAF5FF">📋</div>
+          <h3>Tra cứu kết quả khám</h3>
+          <p>Xem toàn bộ lịch sử khám bệnh, kết quả xét nghiệm và hình ảnh chẩn đoán mọi lúc.</p>
+          <div class="arrow">Tra cứu →</div>
+        </div>
+        <div class="service-card" onclick="showPage('prescription')">
+          <div class="service-icon" style="background:#FFF5F5">💊</div>
+          <h3>Toa thuốc & Giao hàng</h3>
+          <p>Nhận toa thuốc trực tuyến, chọn mua từ nhà thuốc liên kết và giao thuốc tận nhà.</p>
+          <div class="arrow">Xem toa thuốc →</div>
+        </div>
+        <div class="service-card" onclick="showPage('prescription')">
+          <div class="service-icon" style="background:#EFF6FF">🤖</div>
+          <h3>Phân tích toa thuốc AI</h3>
+          <p>AI giải thích thành phần, liều lượng và tác dụng từng loại thuốc bằng ngôn ngữ đơn giản.</p>
+          <div class="arrow">Phân tích ngay →</div>
+        </div>
+        <div class="service-card">
+          <div class="service-icon" style="background:#F0FFF4">🏥</div>
+          <h3>Bệnh viện được phân phối</h3>
+          <p>Hệ thống gợi ý bệnh viện phù hợp dựa trên vị trí, chuyên khoa và tình trạng bệnh của bạn.</p>
+          <div class="arrow">Xem bệnh viện →</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ====================== SYMPTOM PAGE ====================== -->
+<div class="page" id="page-symptom">
+  <section class="symptom-section" style="padding-top:40px">
+    <div class="section-inner">
+      <div class="section-header">
+        <div class="section-label">🔍 Công cụ chẩn đoán</div>
+        <h2 class="section-title">Khám triệu chứng nhanh</h2>
+        <p class="section-desc">Mô tả triệu chứng của bạn, hệ thống AI sẽ đánh giá mức độ và đề xuất hướng xử lý phù hợp.</p>
+      </div>
+
+      <div class="checker-container">
+        <!-- Steps -->
+        <div class="checker-steps">
+          <button class="step-btn active" id="step1-btn">① Nhập triệu chứng</button>
+          <button class="step-btn" id="step2-btn">② Đánh giá mức độ</button>
+          <button class="step-btn" id="step3-btn">③ Đề xuất xử lý</button>
+        </div>
+
+        <!-- Step 1 -->
+        <div class="checker-body active" id="step1">
+          <h3 style="font-size:18px;font-weight:700;margin-bottom:8px">Bạn đang gặp triệu chứng gì?</h3>
+          <p style="font-size:14px;color:var(--gray-500);margin-bottom:20px">Chọn hoặc gõ triệu chứng bạn đang có</p>
+          <div class="symptom-input-wrap">
+            <span class="symptom-input-icon">🔎</span>
+            <input class="symptom-input" type="text" id="main-symptom" placeholder="Mô tả chi tiết triệu chứng của bạn...">
+          </div>
+
+          <p style="font-size:13px;font-weight:600;color:var(--gray-500);margin-bottom:12px">Chọn nhanh:</p>
+          <div class="symptom-tags" style="margin-bottom:24px">
+            <span class="symptom-tag" onclick="this.classList.toggle('selected')">🌡 Sốt cao</span>
+            <span class="symptom-tag" onclick="this.classList.toggle('selected')">❤️ Đau ngực</span>
+            <span class="symptom-tag" onclick="this.classList.toggle('selected')">💨 Khó thở</span>
+            <span class="symptom-tag" onclick="this.classList.toggle('selected')">🧠 Đau đầu dữ dội</span>
+            <span class="symptom-tag" onclick="this.classList.toggle('selected')">😷 Ho có đờm</span>
+            <span class="symptom-tag" onclick="this.classList.toggle('selected')">🤢 Buồn nôn, nôn</span>
+            <span class="symptom-tag" onclick="this.classList.toggle('selected')">🦵 Đau cơ khớp</span>
+            <span class="symptom-tag" onclick="this.classList.toggle('selected')">👁 Mờ mắt</span>
+            <span class="symptom-tag" onclick="this.classList.toggle('selected')">😴 Mệt mỏi</span>
+            <span class="symptom-tag" onclick="this.classList.toggle('selected')">🤕 Chóng mặt</span>
+          </div>
+
+          <div class="form-row" style="margin-bottom:16px">
+            <div class="form-group">
+              <label class="form-label">Thời gian xuất hiện</label>
+              <select class="form-control">
+                <option>Hôm nay</option>
+                <option>2-3 ngày</option>
+                <option>1 tuần</option>
+                <option>Trên 1 tuần</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Mức độ đau (1-10)</label>
+              <input class="form-control" type="number" min="1" max="10" placeholder="VD: 7" id="pain-level">
+            </div>
+          </div>
+
+          <button class="btn-check" onclick="goStep(2)">Phân tích triệu chứng 🤖</button>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="checker-body" id="step2">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:24px">
+            <div style="width:48px;height:48px;background:var(--primary-light);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px">🤖</div>
+            <div>
+              <h3 style="font-size:17px;font-weight:700">AI đang đánh giá triệu chứng...</h3>
+              <p style="font-size:13px;color:var(--gray-500)">Dựa trên dữ liệu y tế được xác minh bởi bác sĩ</p>
+            </div>
+          </div>
+          <p style="font-size:14px;color:var(--gray-700);margin-bottom:20px;line-height:1.7;padding:16px;background:var(--gray-50);border-radius:12px">
+            ⚠️ <strong>Lưu ý:</strong> Đây là đánh giá sơ bộ từ AI để hỗ trợ quyết định. Kết quả này <u>không thay thế</u> chẩn đoán của bác sĩ. Luôn tham khảo ý kiến chuyên gia y tế.
+          </p>
+
+          <p style="font-size:14px;font-weight:600;margin-bottom:16px">Chọn mức độ nghiêm trọng bạn cảm thấy:</p>
+          <div class="severity-cards">
+            <div class="severity-card severity-high" onclick="selectSeverity('high',this)">
+              <div class="sev-icon">🚨</div>
+              <h4>Nghiêm trọng cao</h4>
+              <p>Đau ngực, khó thở, mất ý thức, liệt...</p>
+            </div>
+            <div class="severity-card severity-mid" onclick="selectSeverity('mid',this)">
+              <div class="sev-icon">⚠️</div>
+              <h4>Trung bình</h4>
+              <p>Sốt cao kéo dài, đau mãn tính, nhiễm trùng...</p>
+            </div>
+            <div class="severity-card severity-low" onclick="selectSeverity('low',this)">
+              <div class="sev-icon">✅</div>
+              <h4>Nhẹ</h4>
+              <p>Cảm, ho nhẹ, mệt mỏi thông thường...</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="checker-body" id="step3">
+          <div id="result-high" class="result-panel result-high">
+            <div class="result-title">🚨 Mức độ NGHIÊM TRỌNG — Cần đến bệnh viện ngay</div>
+            <div class="result-desc">Triệu chứng của bạn có thể là dấu hiệu của tình trạng cấp cứu. Vui lòng đến bệnh viện hoặc gọi 115 ngay lập tức.</div>
+            <div class="result-actions">
+              <button class="btn-result btn-result-primary" onclick="showPage('appointment');showToast('🏥 Đang đặt số ưu tiên tại bệnh viện gần nhất...')">🏥 Đặt số ưu tiên ngay</button>
+              <button class="btn-result btn-result-secondary" onclick="showToast('📞 Đang kết nối 115...')">📞 Gọi 115</button>
+            </div>
+            <div style="margin-top:16px;padding:14px;background:rgba(229,62,62,0.08);border-radius:10px">
+              <p style="font-size:13px;font-weight:600;margin-bottom:8px">🏥 Bệnh viện được đề xuất gần bạn:</p>
+              <div style="display:flex;flex-direction:column;gap:8px">
+                <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-size:14px"><input type="radio" name="hosp"> BV Chợ Rẫy — 2.3 km — Có ICU 24/7</label>
+                <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-size:14px"><input type="radio" name="hosp"> BV Nhân Dân 115 — 3.1 km — Chuyên tim mạch</label>
+                <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-size:14px"><input type="radio" name="hosp"> BV Đại học Y Dược — 4.0 km — Đa khoa quốc tế</label>
+              </div>
+            </div>
+          </div>
+
+          <div id="result-mid" class="result-panel result-mid">
+            <div class="result-title">⚠️ Mức độ TRUNG BÌNH — Cần khám chuyên sâu</div>
+            <div class="result-desc">Tình trạng của bạn cần được bác sĩ đánh giá. Bạn có thể khám online hoặc đến bệnh viện tuyến quận/huyện.</div>
+            <div class="result-actions">
+              <button class="btn-result btn-result-primary" onclick="showToast('📹 Đang kết nối bác sĩ trực tuyến...')">📹 Khám online ngay</button>
+              <button class="btn-result btn-result-secondary" onclick="showPage('appointment')">📅 Đặt lịch tại cơ sở nhỏ</button>
+            </div>
+          </div>
+
+          <div id="result-low" class="result-panel result-low">
+            <div class="result-title">✅ Mức độ NHẸ — Có thể tự theo dõi</div>
+            <div class="result-desc">Triệu chứng của bạn không nghiêm trọng. Nghỉ ngơi, uống đủ nước và theo dõi thêm 2-3 ngày. Nếu không cải thiện, hãy liên hệ bác sĩ.</div>
+            <div class="result-actions">
+              <button class="btn-result btn-result-primary" onclick="showToast('✅ Đã lưu hướng dẫn tự theo dõi!')">📖 Xem hướng dẫn tự chăm sóc</button>
+              <button class="btn-result btn-result-secondary" onclick="showToast('📹 Đang kết nối...')">💬 Hỏi bác sĩ online</button>
+            </div>
+          </div>
+
+          <div style="margin-top:24px;text-align:center">
+            <button class="btn-result btn-result-secondary" onclick="goStep(1)" style="margin:0 auto">← Kiểm tra lại</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ====================== APPOINTMENT PAGE ====================== -->
+<div class="page" id="page-appointment">
+  <section style="padding-top:40px">
+    <div class="section-inner">
+      <div class="section-header">
+        <div class="section-label">📅 Đặt lịch khám</div>
+        <h2 class="section-title">Lịch hẹn khám bệnh</h2>
+        <p class="section-desc">Đặt lịch online, nhận thông báo nhắc hẹn qua điện thoại và tự động cập nhật số thứ tự.</p>
+      </div>
+
+      <div class="appt-grid">
+        <!-- Booking Form -->
+        <div class="appt-card">
+          <div class="appt-card-header">
+            <div class="appt-card-title">Đặt lịch hẹn mới</div>
+            <span class="badge-new">Bốc số online</span>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Họ và tên bệnh nhân</label>
+            <input class="form-control" type="text" placeholder="Nguyễn Văn A">
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Ngày sinh</label>
+              <input class="form-control" type="date">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Số điện thoại</label>
+              <input class="form-control" type="tel" placeholder="0901 234 567">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Chuyên khoa</label>
+            <select class="form-control">
+              <option>Nội tổng quát</option>
+              <option>Tim mạch</option>
+              <option>Thần kinh</option>
+              <option>Xương khớp</option>
+              <option>Da liễu</option>
+              <option>Nhi khoa</option>
+              <option>Tai mũi họng</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Ngày khám</label>
+              <input class="form-control" type="date">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Buổi khám</label>
+              <select class="form-control">
+                <option>Sáng (7:00 – 12:00)</option>
+                <option>Chiều (13:00 – 17:00)</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Bệnh viện</label>
+            <select class="form-control">
+              <option>MediCare Plus – Cơ sở chính (Q.7)</option>
+              <option>MediCare Plus – Cơ sở 2 (Q.Bình Thạnh)</option>
+              <option>BV Liên kết – Quận 1</option>
+            </select>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;padding:12px 14px;background:var(--primary-light);border-radius:10px;margin-bottom:16px">
+            <span style="font-size:20px">🔔</span>
+            <div style="flex:1;font-size:13px">
+              <strong>Bật thông báo nhắc hẹn</strong><br>
+              <span style="color:var(--gray-500)">Nhận SMS + thông báo 30 phút trước giờ khám</span>
+            </div>
+            <label style="display:flex;align-items:center;cursor:pointer">
+              <input type="checkbox" checked id="notify-toggle" onchange="toggleNotify(this)" style="width:18px;height:18px;accent-color:var(--primary)">
+            </label>
+          </div>
+          <button class="btn-submit" onclick="bookAppointment()">✅ Xác nhận đặt lịch & Bốc số</button>
+        </div>
+
+        <!-- Upcoming Appointments -->
+        <div>
+          <div class="appt-card" style="margin-bottom:20px">
+            <div class="appt-card-header">
+              <div class="appt-card-title">Lịch hẹn sắp tới</div>
+            </div>
+            <div class="upcoming-list">
+              <div class="appt-item">
+                <div class="appt-date" style="background:var(--danger)"><strong>08</strong><span>Th.6</span></div>
+                <div class="appt-info">
+                  <strong>Tim mạch – BS. Trần Minh Khoa</strong>
+                  <span>🏥 Cơ sở chính • ⏰ 9:00 SA • Số 45</span>
+                </div>
+                <span class="appt-bell" onclick="showToast('🔔 Đã bật nhắc nhở cho lịch hẹn này!')">🔔</span>
+              </div>
+              <div class="appt-item" style="border-left-color:var(--accent)">
+                <div class="appt-date" style="background:var(--accent)"><strong>15</strong><span>Th.6</span></div>
+                <div class="appt-info">
+                  <strong>Khám tổng quát – BS. Lê Thị Hoa</strong>
+                  <span>🏥 Cơ sở 2 • ⏰ 2:00 CH • Số 12</span>
+                </div>
+                <span class="appt-bell" onclick="showToast('🔔 Đã bật nhắc nhở cho lịch hẹn này!')">🔔</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Queue number -->
+          <div class="appt-card" style="background:linear-gradient(135deg,var(--primary-dark),#0077B6);color:white;border:none">
+            <div style="font-size:13px;opacity:0.8;margin-bottom:4px">SỐ THỨ TỰ HÔM NAY</div>
+            <div style="font-size:64px;font-weight:700;font-family:'Playfair Display',serif;line-height:1">A-045</div>
+            <div style="font-size:14px;opacity:0.85;margin-top:4px">Khoa Tim mạch • Đang gọi: A-042</div>
+            <div style="margin-top:16px;padding:12px;background:rgba(255,255,255,0.1);border-radius:10px;font-size:13px">
+              ⏳ Ước tính còn khoảng <strong>15-20 phút</strong>. Sẽ nhận thông báo khi đến lượt.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ====================== RESULTS PAGE ====================== -->
+<div class="page" id="page-results">
+  <section style="padding-top:40px">
+    <div class="section-inner">
+      <div class="section-header">
+        <div class="section-label">📋 Hồ sơ bệnh nhân</div>
+        <h2 class="section-title">Tra cứu kết quả khám</h2>
+        <p class="section-desc">Xem toàn bộ lịch sử khám bệnh, kết quả xét nghiệm và hình ảnh chẩn đoán.</p>
+      </div>
+
+      <div style="display:flex;gap:16px;margin-bottom:24px">
+        <div class="symptom-input-wrap" style="flex:1">
+          <span class="symptom-input-icon">🔎</span>
+          <input class="symptom-input" type="text" placeholder="Tìm kiếm theo tên bác sĩ, chuyên khoa, ngày khám...">
+        </div>
+        <input class="form-control" type="date" style="max-width:180px">
+      </div>
+
+      <div class="results-card">
+        <div class="results-header">
+          <h3>📋 Lịch sử khám bệnh</h3>
+          <span style="font-size:13px;opacity:0.8">Hiển thị 5 kết quả gần nhất</span>
+        </div>
+        <table class="results-table">
+          <thead>
+            <tr>
+              <th>Ngày khám</th>
+              <th>Chuyên khoa</th>
+              <th>Bác sĩ</th>
+              <th>Chẩn đoán</th>
+              <th>Trạng thái</th>
+              <th>Toa thuốc</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>01/06/2024</td>
+              <td>Nội tổng quát</td>
+              <td>BS. Nguyễn Thành Nam</td>
+              <td>Viêm họng cấp</td>
+              <td><span class="status-badge status-done">✅ Hoàn tất</span></td>
+              <td><button onclick="showPage('prescription')" style="padding:6px 14px;background:var(--primary-light);color:var(--primary);border:none;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer">Xem toa</button></td>
+            </tr>
+            <tr>
+              <td>18/05/2024</td>
+              <td>Tim mạch</td>
+              <td>BS. Trần Minh Khoa</td>
+              <td>Tăng huyết áp độ I</td>
+              <td><span class="status-badge status-done">✅ Hoàn tất</span></td>
+              <td><button onclick="showPage('prescription')" style="padding:6px 14px;background:var(--primary-light);color:var(--primary);border:none;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer">Xem toa</button></td>
+            </tr>
+            <tr>
+              <td>10/06/2024</td>
+              <td>Da liễu</td>
+              <td>BS. Phạm Thu Hương</td>
+              <td>Đang xét nghiệm</td>
+              <td><span class="status-badge status-pending">⏳ Đang chờ</span></td>
+              <td>—</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Health metrics -->
+      <div style="margin-top:32px;display:grid;grid-template-columns:repeat(4,1fr);gap:20px">
+        <div style="background:white;border-radius:14px;padding:20px;border:1px solid var(--gray-200);text-align:center">
+          <div style="font-size:28px;margin-bottom:6px">❤️</div>
+          <div style="font-size:24px;font-weight:700;color:var(--danger)">120/80</div>
+          <div style="font-size:12px;color:var(--gray-500)">Huyết áp (mmHg)</div>
+          <div style="font-size:11px;color:var(--accent);margin-top:4px">✅ Bình thường</div>
+        </div>
+        <div style="background:white;border-radius:14px;padding:20px;border:1px solid var(--gray-200);text-align:center">
+          <div style="font-size:28px;margin-bottom:6px">🌡</div>
+          <div style="font-size:24px;font-weight:700;color:var(--primary)">37.1°C</div>
+          <div style="font-size:12px;color:var(--gray-500)">Thân nhiệt</div>
+          <div style="font-size:11px;color:var(--accent);margin-top:4px">✅ Bình thường</div>
+        </div>
+        <div style="background:white;border-radius:14px;padding:20px;border:1px solid var(--gray-200);text-align:center">
+          <div style="font-size:28px;margin-bottom:6px">⚖️</div>
+          <div style="font-size:24px;font-weight:700;color:var(--warning)">23.4</div>
+          <div style="font-size:12px;color:var(--gray-500)">Chỉ số BMI</div>
+          <div style="font-size:11px;color:var(--accent);margin-top:4px">✅ Cân đối</div>
+        </div>
+        <div style="background:white;border-radius:14px;padding:20px;border:1px solid var(--gray-200);text-align:center">
+          <div style="font-size:28px;margin-bottom:6px">🩸</div>
+          <div style="font-size:24px;font-weight:700;color:var(--primary)">98%</div>
+          <div style="font-size:12px;color:var(--gray-500)">SpO2</div>
+          <div style="font-size:11px;color:var(--accent);margin-top:4px">✅ Tốt</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ====================== PRESCRIPTION PAGE ====================== -->
+<div class="page" id="page-prescription">
+  <section class="prescription-section" style="padding-top:40px">
+    <div class="section-inner">
+      <div class="section-header">
+        <div class="section-label">💊 Quản lý thuốc</div>
+        <h2 class="section-title">Toa thuốc & Phân tích AI</h2>
+        <p class="section-desc">Xem toa thuốc, phân tích thành phần bằng AI và chọn hình thức nhận thuốc tiện lợi.</p>
+      </div>
+
+      <div class="rx-grid">
+        <!-- Current Prescriptions -->
+        <div class="rx-card">
+          <h3>📄 Toa thuốc hiện tại</h3>
+          <div class="sub">Khám ngày 01/06/2024 – BS. Nguyễn Thành Nam</div>
+          <div class="drug-list">
+            <div class="drug-item">
+              <div>
+                <div class="drug-name">Amoxicillin 500mg</div>
+                <div class="drug-dose">1 viên × 3 lần/ngày – 7 ngày</div>
+              </div>
+              <button class="drug-action" onclick="analyzeDrug('Amoxicillin 500mg','Kháng sinh nhóm Penicillin, tiêu diệt vi khuẩn gây viêm họng. Thành phần: Amoxicillin trihydrate. Uống sau bữa ăn để tránh kích ứng dạ dày.')">🤖 Phân tích</button>
+            </div>
+            <div class="drug-item">
+              <div>
+                <div class="drug-name">Paracetamol 500mg</div>
+                <div class="drug-dose">1 viên khi sốt – Tối đa 4 lần/ngày</div>
+              </div>
+              <button class="drug-action" onclick="analyzeDrug('Paracetamol 500mg','Giảm đau, hạ sốt. Thành phần: Acetaminophen. Không dùng quá 4g/ngày để tránh tổn thương gan. Có thể uống lúc đói.')">🤖 Phân tích</button>
+            </div>
+            <div class="drug-item">
+              <div>
+                <div class="drug-name">Strepsils Honey & Lemon</div>
+                <div class="drug-dose">1 viên ngậm × 4 lần/ngày</div>
+              </div>
+              <button class="drug-action" onclick="analyzedrug('Strepsils','Ngậm trị viêm họng. Thành phần: Amylmetacresol, 2,4-Dichlorobenzyl alcohol. Kháng khuẩn tại chỗ.')">🤖 Phân tích</button>
+            </div>
+          </div>
+
+          <div id="ai-analysis-box" class="ai-result-box">
+            <div class="ai-badge">🤖 Phân tích AI</div>
+            <h4 id="ai-drug-name">Amoxicillin 500mg</h4>
+            <p class="ai-drug-explain" id="ai-drug-info">Đang tải...</p>
+          </div>
+
+          <!-- Delivery Options -->
+          <div style="margin-top:24px">
+            <p style="font-size:14px;font-weight:700;color:var(--gray-900);margin-bottom:12px">Chọn hình thức nhận thuốc:</p>
+            <div class="delivery-opts">
+              <div class="delivery-opt selected" onclick="selectDelivery(this)">
+                <span class="delivery-opt-icon">🚚</span>
+                <div class="delivery-opt-info">
+                  <strong>Giao thuốc tận nhà</strong>
+                  <span>Liên kết với nhà thuốc gần bạn – 2-4 tiếng</span>
+                </div>
+              </div>
+              <div class="delivery-opt" onclick="selectDelivery(this)">
+                <span class="delivery-opt-icon">🏪</span>
+                <div class="delivery-opt-info">
+                  <strong>Tự mua tại nhà thuốc</strong>
+                  <span>Xem danh sách nhà thuốc liên kết gần nhất</span>
+                </div>
+              </div>
+              <div class="delivery-opt" onclick="selectDelivery(this)">
+                <span class="delivery-opt-icon">🏥</span>
+                <div class="delivery-opt-info">
+                  <strong>Nhận tại quầy thuốc bệnh viện</strong>
+                  <span>Đã thanh toán online – chỉ cần đến lấy</span>
+                </div>
+              </div>
+            </div>
+            <button class="btn-submit" style="margin-top:16px" onclick="showToast('🚚 Đã đặt giao thuốc! Dự kiến nhận sau 3 giờ.')">Xác nhận đặt thuốc</button>
+          </div>
+        </div>
+
+        <!-- Scan & AI Analysis -->
+        <div>
+          <div class="rx-card" style="margin-bottom:20px">
+            <h3>🔬 Quét toa thuốc bên ngoài</h3>
+            <div class="sub">Chụp ảnh toa thuốc để AI phân tích thành phần và cách dùng</div>
+            <div class="scan-area" onclick="showToast('📷 Đang mở camera để quét toa thuốc...')">
+              <div class="scan-icon">📷</div>
+              <div class="scan-text">Chạm để chụp / tải ảnh toa thuốc</div>
+              <div class="scan-sub">Hỗ trợ JPG, PNG, PDF • Tối đa 10MB</div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+              <button style="padding:11px;background:var(--primary-light);color:var(--primary);border:none;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer" onclick="showToast('📁 Đang mở thư viện ảnh...')">📁 Chọn từ thư viện</button>
+              <button style="padding:11px;background:var(--accent-light);color:var(--accent);border:none;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer" onclick="showToast('📄 Đang nhập mã toa thuốc...')">🔑 Nhập mã toa thuốc</button>
+            </div>
+          </div>
+
+          <div class="rx-card">
+            <h3>🔔 Nhắc uống thuốc</h3>
+            <div class="sub">Thiết lập nhắc nhở uống thuốc hàng ngày</div>
+            <div style="display:flex;flex-direction:column;gap:12px">
+              <div style="display:flex;align-items:center;justify-content:space-between;padding:14px;background:var(--gray-50);border-radius:12px">
+                <div>
+                  <div style="font-size:14px;font-weight:600">Amoxicillin 500mg</div>
+                  <div style="font-size:12px;color:var(--gray-500)">7:00, 12:00, 18:00 mỗi ngày</div>
+                </div>
+                <label style="display:flex;align-items:center;cursor:pointer">
+                  <input type="checkbox" checked onchange="showToast(this.checked?'🔔 Nhắc nhở đã bật!':'🔕 Nhắc nhở đã tắt!')" style="width:18px;height:18px;accent-color:var(--primary)">
+                </label>
+              </div>
+              <div style="display:flex;align-items:center;justify-content:space-between;padding:14px;background:var(--gray-50);border-radius:12px">
+                <div>
+                  <div style="font-size:14px;font-weight:600">Paracetamol 500mg</div>
+                  <div style="font-size:12px;color:var(--gray-500)">Khi sốt trên 38.5°C</div>
+                </div>
+                <label style="display:flex;align-items:center;cursor:pointer">
+                  <input type="checkbox" checked onchange="showToast(this.checked?'🔔 Nhắc nhở đã bật!':'🔕 Nhắc nhở đã tắt!')" style="width:18px;height:18px;accent-color:var(--primary)">
+                </label>
+              </div>
+            </div>
+            <button class="btn-submit" style="margin-top:16px" onclick="showToast('🔔 Đã thiết lập nhắc uống thuốc qua thông báo điện thoại!')">💾 Lưu cài đặt nhắc thuốc</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo">
+          <div class="logo-icon">⚕️</div>
+          <div class="logo-text">
+            <strong>MediCare Plus</strong>
+            <span style="color:rgba(255,255,255,0.5)">Bệnh Viện Đa Khoa</span>
+          </div>
+        </div>
+        <p class="footer-desc">Hệ thống y tế thông minh, kết hợp công nghệ AI để mang lại trải nghiệm chăm sóc sức khoẻ tốt nhất cho người Việt.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Dịch vụ</h4>
+        <a href="#">Khám triệu chứng</a>
+        <a href="#">Đặt lịch hẹn</a>
+        <a href="#">Kết quả khám</a>
+        <a href="#">Toa thuốc AI</a>
+      </div>
+      <div class="footer-col">
+        <h4>Chuyên khoa</h4>
+        <a href="#">Tim mạch</a>
+        <a href="#">Thần kinh</a>
+        <a href="#">Nhi khoa</a>
+        <a href="#">Ung bướu</a>
+      </div>
+      <div class="footer-col">
+        <h4>Liên hệ</h4>
+        <a href="#">📞 1800 599 920</a>
+        <a href="#">📧 support@medicare.vn</a>
+        <a href="#">📍 123 Nguyễn Văn Linh, Q.7</a>
+        <a href="#">🕐 7:00 – 20:00 (T2–T7)</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2024 MediCare Plus. Bảo lưu mọi quyền.</span>
+      <span>Giấy phép hoạt động: 123/BYT-CCHC</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Page navigation
+  function showPage(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page-' + id).classList.add('active');
+    window.scrollTo(0, 0);
+  }
+
+  // Toast notification
+  let toastTimer;
+  function showToast(msg) {
+    const toast = document.getElementById('toast');
+    document.getElementById('toast-msg').textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 3500);
+  }
+
+  // Symptom tag add
+  function addTag(el, name) {
+    el.classList.toggle('selected');
+    const inp = document.getElementById('quick-symptom');
+    if (el.classList.contains('selected')) {
+      inp.value = inp.value ? inp.value + ', ' + name : name;
+    }
+  }
+
+  // Symptom checker steps
+  function goStep(n) {
+    document.querySelectorAll('.checker-body').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.step-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('step' + n).classList.add('active');
+    document.getElementById('step' + n + '-btn').classList.add('active');
+  }
+
+  function selectSeverity(level, el) {
+    goStep(3);
+    document.querySelectorAll('.result-panel').forEach(p => p.classList.remove('show'));
+    document.getElementById('result-' + level).classList.add('show');
+  }
+
+  // Toggle notify
+  function toggleNotify(el) {
+    showToast(el.checked ? '🔔 Đã bật thông báo nhắc lịch hẹn!' : '🔕 Đã tắt thông báo nhắc lịch hẹn.');
+  }
+
+  // Book appointment
+  function bookAppointment() {
+    showToast('✅ Đặt lịch thành công! Số thứ tự A-045 đã được cấp. SMS đã gửi đến số của bạn.');
+  }
+
+  // Analyze drug
+  function analyzeDrug(name, info) {
+    const box = document.getElementById('ai-analysis-box');
+    document.getElementById('ai-drug-name').textContent = '💊 ' + name;
+    document.getElementById('ai-drug-info').textContent = info;
+    box.classList.add('show');
+    box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  // Delivery selection
+  function selectDelivery(el) {
+    document.querySelectorAll('.delivery-opt').forEach(o => o.classList.remove('selected'));
+    el.classList.add('selected');
+  }
+</script>
+</body>
+</html>)
